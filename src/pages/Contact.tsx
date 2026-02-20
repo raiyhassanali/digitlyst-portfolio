@@ -1,11 +1,11 @@
-import { Mail, MessageCircle, MapPin, ChevronDown, ArrowRight } from "lucide-react";
+import { ArrowRight, MessageSquare, Phone, Mail, MapPin, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import FadeIn from "@/components/FadeIn";
+import FadeIn from "@/components/common/FadeIn";
 
 const contactMethods = [
-  { icon: Mail, title: "Email Us", value: "hello@digitlyst.com", action: "mailto:hello@digitlyst.com" },
-  { icon: MessageCircle, title: "WhatsApp", value: "+92 300 1234567", action: "https://wa.me/923001234567" },
+  { icon: Mail, title: "Email Us", value: "raihassan63991@gmail.com", action: "mailto:raihassan63991@gmail.com" },
+  { icon: MessageSquare, title: "WhatsApp", value: "03707797918", action: "https://wa.me/923707797918" },
   { icon: MapPin, title: "Location", value: "Lahore, Pakistan\n(Remote-first, in-person meetings available)", action: null },
 ];
 
@@ -13,7 +13,7 @@ const faqs = [
   { q: "How long does a typical project take?", a: "Most 5-page websites are delivered in 3-5 days. Complex projects take 1-2 weeks." },
   { q: "Do you offer refunds?", a: "We offer revisions until you're satisfied. If we can't deliver what was agreed, we refund 100%." },
   { q: "What if I need changes after launch?", a: "First 30 days: unlimited minor tweaks are free. After that, retainers start at PKR 8,000/month." },
-  { q: "Can I see a demo before committing?", a: "Book a free call and we'll show you relevant examples from our portfolio and discuss your needs." },
+  { q: "Can I see a demo before committing?", a: "Message us on WhatsApp and we'll show you relevant examples from our portfolio and discuss your needs." },
 ];
 
 const Contact = () => {
@@ -30,7 +30,7 @@ const Contact = () => {
             Let's Build Something<br /><span className="text-gradient">Great Together</span>
           </h1>
           <p className="font-body text-lg text-muted-foreground leading-relaxed mt-6 max-w-[600px]">
-            Book a free 15-minute call or send us a message. We respond within 2 hours during business hours.
+            Send us a message on WhatsApp or through the form below. We respond within 2 hours during business hours.
           </p>
         </FadeIn>
       </section>
@@ -79,9 +79,9 @@ const Contact = () => {
                     className="w-full bg-secondary/50 border border-foreground/10 rounded-lg px-4 py-3 font-body text-foreground focus:outline-none focus:border-primary/50 transition-colors"
                   >
                     <option value="">Select a range</option>
-                    <option value="25k-45k">PKR 25,000 - 45,000</option>
-                    <option value="45k-75k">PKR 45,000 - 75,000</option>
-                    <option value="75k+">PKR 75,000+</option>
+                    <option value="25k-55k">PKR 25,000 - 55,000</option>
+                    <option value="55k-85k">PKR 55,000 - 85,000</option>
+                    <option value="85k+">PKR 85,000+</option>
                     <option value="discuss">Let's discuss</option>
                   </select>
                 </div>
@@ -107,17 +107,17 @@ const Contact = () => {
           <FadeIn direction="right">
             <div className="space-y-8">
               <div>
-                <h2 className="font-display font-semibold text-2xl text-foreground mb-2">Or Book a Call Directly</h2>
+                <h2 className="font-display font-semibold text-2xl text-foreground mb-2">Message Us on WhatsApp</h2>
                 <p className="font-body text-[15px] text-muted-foreground mb-6">
-                  Free 15-minute call. No sales pitch — just honest advice.
+                  Get a response in minutes. We're ready to discuss your project.
                 </p>
                 <a
-                  href="https://calendly.com"
+                  href="https://wa.me/923707797918"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary-cta inline-flex"
                 >
-                  Book on Calendly <ArrowRight size={18} />
+                  Contact Us on WhatsApp <ArrowRight size={18} />
                 </a>
               </div>
 

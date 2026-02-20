@@ -1,91 +1,14 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Zap, Star, Code, Layout, Bot, TrendingUp, Check, MessageSquare, Figma, Rocket, ChevronDown, ArrowDown } from "lucide-react";
+import { ArrowRight, Zap, Star, Code, ArrowDown, Check, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import FadeIn from "@/components/FadeIn";
-import CountUp from "@/components/CountUp";
-import HeroIllustration from "@/components/HeroIllustration";
+import FadeIn from "@/components/common/FadeIn";
+import CountUp from "@/components/common/CountUp";
+import HeroIllustration from "@/components/common/HeroIllustration";
+import { SERVICES, DIFFERENTIATORS, PROCESS_STEPS, TESTIMONIALS, FAQS, PRICING_FEATURES, PROJECTS } from "@/constants";
 
-import projectSalon from "@/assets/project-salon.jpg";
 import projectRealestate from "@/assets/project-realestate.jpg";
-import clientSarah from "@/assets/client-sarah.jpg";
-import clientHassan from "@/assets/client-hassan.jpg";
-import clientAyesha from "@/assets/client-ayesha.jpg";
-
-const services = [
-  {
-    icon: Layout,
-    title: "Website Development",
-    description: "Custom-coded websites that load fast, look stunning, and convert. No templates, no WordPress bloat. React, Next.js, or static HTML — we build what fits.",
-    features: ["Responsive Design", "SEO Optimized", "Fast Load Times", "Custom Code"],
-  },
-  {
-    icon: Bot,
-    title: "AI-Powered Features",
-    description: "Smart chatbots that answer customer questions 24/7. Automated booking systems. AI-driven content suggestions. Tech your competitors wish they had.",
-    features: ["AI Chatbots", "Smart Booking", "Automation", "Lead Capture"],
-  },
-  {
-    icon: TrendingUp,
-    title: "Conversion Optimization",
-    description: "Beautiful websites don't matter if they don't convert. We design every page with a clear goal: turn visitors into leads, leads into customers.",
-    features: ["A/B Testing Ready", "Analytics Setup", "CTA Optimization", "Performance Tuning"],
-  },
-];
-
-const differentiators = [
-  { title: "72-Hour Average Delivery", description: "Most projects ship within 3 days. Complex builds in 1-2 weeks max." },
-  { title: "AI-Powered by Default", description: "Chatbots, booking systems, automation — built-in, not add-ons." },
-  { title: "Transparent Pricing", description: "No hidden fees. You know the cost upfront. Starting at PKR 25,000." },
-  { title: "100% Custom Code", description: "No page builders. No bloat. Just clean, performant code you own." },
-];
-
-const processSteps = [
-  { num: "01", icon: MessageSquare, title: "Discovery Call", description: "15-minute call to understand your goals, audience, and must-have features. No sales pitch — just listening." },
-  { num: "02", icon: Figma, title: "Design & Approve", description: "We design 2-3 page mockups in 24-48 hours. You review, request changes, approve. Then we build." },
-  { num: "03", icon: Code, title: "Build & Test", description: "Custom code development begins. We test on all devices, optimize speed, integrate features." },
-  { num: "04", icon: Rocket, title: "Launch & Support", description: "We deploy to your domain, train you on updates, and stick around for 30 days of free support." },
-];
-
-const testimonials = [
-  {
-    quote: "DIGITLYST delivered our salon website in 72 hours — exactly as promised. The AI booking system alone has saved us 10 hours a week. Highly recommend.",
-    name: "Sarah Ahmed",
-    role: "Owner, Étoile Salon",
-    photo: clientSarah,
-  },
-  {
-    quote: "We tried two other agencies before finding DIGITLYST. The difference is night and day — they actually understand what small businesses need. Fast, affordable, no nonsense.",
-    name: "Hassan Malik",
-    role: "Founder, Maison Properties",
-    photo: clientHassan,
-  },
-  {
-    quote: "Our cafe's website went from embarrassing to professional in one week. Customers are impressed, and we're seeing 40% more online orders. Worth every rupee.",
-    name: "Ayesha Khan",
-    role: "Co-Owner, Brew & Co Cafe",
-    photo: clientAyesha,
-  },
-];
-
-const faqs = [
-  { q: "How long does a typical project take?", a: "Most 5-page websites are delivered in 3-5 days. Complex projects with custom features take 1-2 weeks. We'll give you an exact timeline after the discovery call." },
-  { q: "Do you work with clients outside Lahore?", a: "Absolutely. We've worked with clients across Pakistan and internationally (US, UK, UAE). Everything is remote-friendly — calls via Zoom, updates via WhatsApp." },
-  { q: "What if I need changes after launch?", a: "First 30 days: unlimited minor tweaks are free. After that, we offer monthly retainers starting at PKR 8,000/month for ongoing support and updates." },
-  { q: "Can you redesign my existing website?", a: "Yes. We can rebuild from scratch OR migrate your content to a new design. If you're on WordPress, we can work with that too." },
-  { q: "Do I own the code and design?", a: "100% yes. Once you've paid in full, you own everything — code, design files, content. No recurring licensing fees." },
-];
-
-const pricingFeatures = [
-  "Custom design & development",
-  "Mobile-responsive",
-  "SEO optimized",
-  "AI chatbot (optional)",
-  "Contact forms & analytics",
-  "30-day free support",
-  "Hosting setup assistance",
-  "Training included",
-];
+import projectBarber from "@/assets/barber-lhr.jpg";
 
 const Index = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -133,7 +56,7 @@ const Index = () => {
               transition={{ delay: 1 }}
               className="font-body text-lg text-muted-foreground leading-relaxed max-w-[580px] mt-7"
             >
-              Fast turnaround. AI-powered features. Conversion-focused design. Trusted by 15+ businesses in Lahore and beyond.
+              Fast turnaround. SEO, Web Dev, IG and FB management. AI-powered features. Trusted by 15+ businesses in Lahore and beyond.
             </motion.p>
 
             {/* Stat pills */}
@@ -168,9 +91,9 @@ const Index = () => {
               transition={{ delay: 1.5 }}
               className="flex flex-wrap gap-5 mt-12"
             >
-              <Link to="/contact" className="btn-primary-cta">
-                Book a Free Call <ArrowRight size={18} />
-              </Link>
+              <a href="https://wa.me/923707797918" target="_blank" rel="noopener noreferrer" className="btn-primary-cta">
+                Claim My Free Audit <ArrowRight size={18} />
+              </a>
               <Link to="/work" className="btn-secondary-cta">
                 View Our Work
               </Link>
@@ -202,6 +125,7 @@ const Index = () => {
             className="hidden lg:flex items-center justify-center"
           >
             <div className="animate-float">
+              {/* POV 2: Instant perception - Inline SVG is already here */}
               <HeroIllustration className="w-[500px] h-[500px]" />
             </div>
           </motion.div>
@@ -227,7 +151,7 @@ const Index = () => {
       {/* LOGO MARQUEE */}
       <section className="bg-secondary/40 border-y border-foreground/[0.08] py-12 overflow-hidden">
         <FadeIn>
-          <p className="font-display font-medium text-[15px] text-muted-foreground text-center mb-9">
+          <p className="font-display font-medium text-base text-muted-foreground text-center mb-9">
             We've helped businesses in every stage of their growth trajectory.
           </p>
         </FadeIn>
@@ -263,14 +187,14 @@ const Index = () => {
           </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {services.map((service, i) => (
+            {SERVICES.map((service, i) => (
               <FadeIn key={service.title} delay={i * 0.15}>
                 <div className="glass-card-alt p-10 h-full hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_12px_40px_hsla(187,94%,43%,0.15)] transition-all duration-400">
                   <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center mb-6">
                     <service.icon size={32} className="text-primary" />
                   </div>
                   <h3 className="font-display font-semibold text-[22px] text-foreground mb-4">{service.title}</h3>
-                  <p className="font-body text-[15px] text-muted-foreground leading-relaxed mb-6">{service.description}</p>
+                  <p className="font-body text-base text-muted-foreground leading-relaxed mb-6">{service.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {service.features.map((f) => (
                       <span key={f} className="text-xs font-body font-medium text-primary bg-primary/10 px-3 py-1 rounded">{f}</span>
@@ -298,13 +222,13 @@ const Index = () => {
               className="font-display font-semibold text-foreground leading-tight mt-4 text-shadow-section"
               style={{ fontSize: "clamp(36px, 5vw, 60px)" }}
             >
-              Not Your Typical<br />Web Agency
+              We've Never Missed<br />A Launch Deadline
             </h2>
             <p className="font-body text-[17px] text-muted-foreground leading-relaxed mt-6 max-w-[600px]">
-              Most agencies take weeks for basic updates and months for new sites. We've built our process around speed without sacrificing quality. We take on 3-5 projects at a time and give them our full focus.
+              While other agencies leave you guessing, we provide a guaranteed delivery date before we even start. Our clients see an average of 3x inquiry growth within the first 90 days post-launch.
             </p>
             <div className="mt-10 space-y-7">
-              {differentiators.map((d, i) => (
+              {DIFFERENTIATORS.map((d, i) => (
                 <FadeIn key={d.title} delay={i * 0.1}>
                   <div className="flex gap-4">
                     <div className="mt-1 shrink-0">
@@ -312,7 +236,7 @@ const Index = () => {
                     </div>
                     <div>
                       <h4 className="font-display font-semibold text-lg text-foreground">{d.title}</h4>
-                      <p className="font-body text-[15px] text-muted-foreground mt-2 leading-relaxed">{d.description}</p>
+                      <p className="font-body text-base text-muted-foreground mt-2 leading-relaxed">{d.description}</p>
                     </div>
                   </div>
                 </FadeIn>
@@ -381,56 +305,53 @@ const Index = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {[
               {
-                image: projectSalon,
-                category: "SALON & SPA",
-                title: "Étoile Salon — Online Booking Transformation",
-                description: "Built a modern website with integrated AI chatbot and booking system. Increased online bookings by 180% in first month.",
-                metrics: [
-                  { number: 180, suffix: "%", prefix: "+", label: "Bookings" },
-                  { number: 4.2, suffix: "s", label: "Load Time" },
-                  { number: 72, suffix: "h", label: "Delivery" },
-                ],
+                image: projectRealestate,
+                category: "WEB DEVELOPMENT",
+                title: "Flow Studio Lyric — Production Portfolio",
+                description: "98/100 performance score. Custom-coded for maximum speed and creative impact.",
+                link: "https://flow-studio-lyric.lovable.app/",
+                result: "98/100 Perf Score"
               },
               {
-                image: projectRealestate,
-                category: "REAL ESTATE",
-                title: "Maison Properties — Lead Gen Machine",
-                description: "Conversion-optimized property showcase with advanced filtering and WhatsApp integration. 3x more qualified leads.",
-                metrics: [
-                  { number: 3, suffix: "x", label: "Leads" },
-                  { number: 98, suffix: "/100", label: "Lighthouse" },
-                  { number: 5, suffix: " Days", label: "Delivery" },
-                ],
+                image: projectBarber,
+                category: "WEB DEVELOPMENT",
+                title: "Barber Shop LHR — Men's Grooming Platform",
+                description: "Built to drive walk-ins. Mobile-first design focusing on service display.",
+                link: "https://barbershoplhr.lovable.app/",
+                result: "2x Lead Growth"
               },
             ].map((project, i) => (
               <FadeIn key={project.title} delay={i * 0.2}>
-                <div className="glass-card overflow-hidden group hover:-translate-y-2 hover:shadow-[0_16px_48px_hsla(187,94%,43%,0.2)] hover:border-primary/30 transition-all duration-500">
+                <div
+                  className={`glass-card overflow-hidden group hover:-translate-y-2 hover:shadow-[0_16px_48px_hsla(187,94%,43%,0.2)] hover:border-primary/30 transition-all duration-500 ${project.link ? "cursor-pointer" : ""}`}
+                  onClick={() => project.link && window.open(project.link, '_blank')}
+                >
                   <div className="aspect-video overflow-hidden">
                     <img
                       src={project.image}
                       alt={project.title}
                       className="w-full h-full object-cover saturate-[0.9] group-hover:saturate-[1.1] group-hover:scale-105 transition-all duration-600"
                       loading="lazy"
+                      decoding="async"
+                      width="800"
+                      height="450"
                     />
                   </div>
                   <div className="p-7 md:p-8">
                     <span className="inline-block bg-primary/15 text-primary font-body font-medium text-[11px] uppercase tracking-[0.1em] px-3 py-1.5 rounded mb-4">
                       {project.category}
                     </span>
-                    <h3 className="font-display font-semibold text-2xl text-foreground mb-3">{project.title}</h3>
-                    <p className="font-body text-[15px] text-muted-foreground leading-relaxed mb-6">{project.description}</p>
-                    <div className="flex gap-8 mb-5">
-                      {project.metrics.map((m) => (
-                        <div key={m.label}>
-                          <div className="font-display font-bold text-3xl text-primary">
-                            <CountUp target={m.number} prefix={m.prefix} suffix={m.suffix} />
-                          </div>
-                          <div className="font-body font-medium text-xs text-dim uppercase tracking-wider mt-1">{m.label}</div>
-                        </div>
-                      ))}
+                    <div className="flex items-start justify-between">
+                      <h3 className="font-display font-semibold text-2xl text-foreground mb-3">{project.title}</h3>
+                      {project.link && <ArrowRight size={24} className="text-primary opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 shrink-0 mt-1" />}
                     </div>
-                    <Link to="/work" className="inline-flex items-center gap-2 text-primary font-body font-semibold text-sm hover:translate-x-1 transition-transform">
-                      View Case Study <ArrowRight size={14} />
+                    <p className="font-body text-base text-muted-foreground leading-relaxed mb-4">{project.description}</p>
+                    <div className="mb-6">
+                      <span className="font-body font-bold text-sm text-primary uppercase tracking-wider">Outcome: {project.result}</span>
+                    </div>
+
+                    <Link to="/work" className="inline-flex items-center gap-2 text-primary font-body font-semibold text-sm hover:translate-x-1 transition-transform" onClick={(e) => project.link && e.stopPropagation()}>
+                      View All Work <ArrowRight size={14} />
                     </Link>
                   </div>
                 </div>
@@ -448,7 +369,7 @@ const Index = () => {
             <h2 className="font-display font-semibold text-foreground leading-tight mt-4" style={{ fontSize: "clamp(36px, 5vw, 60px)" }}>
               From Idea to Launch in 4 Steps
             </h2>
-            <p className="font-body text-[15px] text-muted-foreground leading-relaxed mt-4">
+            <p className="font-body text-base text-muted-foreground leading-relaxed mt-4">
               Our streamlined process gets you online fast without cutting corners.
             </p>
           </FadeIn>
@@ -457,7 +378,7 @@ const Index = () => {
             {/* Connecting line (desktop) */}
             <div className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-0.5 bg-primary/30" />
 
-            {processSteps.map((step, i) => (
+            {PROCESS_STEPS.map((step, i) => (
               <FadeIn key={step.num} delay={i * 0.15} className="text-center relative">
                 <div className="relative inline-block">
                   <div className="w-20 h-20 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center mx-auto">
@@ -468,7 +389,7 @@ const Index = () => {
                   </div>
                 </div>
                 <h3 className="font-display font-semibold text-xl text-foreground mt-5">{step.title}</h3>
-                <p className="font-body text-[15px] text-muted-foreground leading-relaxed mt-3 max-w-[240px] mx-auto">{step.description}</p>
+                <p className="font-body text-base text-muted-foreground leading-relaxed mt-3 max-w-[240px] mx-auto">{step.description}</p>
               </FadeIn>
             ))}
           </div>
@@ -483,11 +404,11 @@ const Index = () => {
             <h2 className="font-display font-semibold text-foreground leading-tight mt-4" style={{ fontSize: "clamp(36px, 5vw, 60px)" }}>
               What Our Clients Say
             </h2>
-            <p className="font-body text-[15px] text-muted-foreground mt-4">Real feedback from real businesses we've helped grow.</p>
+            <p className="font-body text-base text-muted-foreground mt-4">Real feedback from real businesses we've helped grow.</p>
           </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, i) => (
+            {TESTIMONIALS.map((t, i) => (
               <FadeIn key={t.name} delay={i * 0.15}>
                 <div className="bg-[hsla(216,50%,7%,0.7)] border border-foreground/10 border-l-4 border-l-primary rounded-xl p-9 h-full relative">
                   <span className="font-display font-bold text-7xl text-primary/15 absolute top-4 left-6">"</span>
@@ -519,22 +440,22 @@ const Index = () => {
             <h2 className="font-display font-semibold text-foreground leading-tight mt-4" style={{ fontSize: "clamp(36px, 5vw, 60px)" }}>
               Know What You're Paying For
             </h2>
-            <p className="font-body text-[15px] text-muted-foreground mt-4">No hidden fees. No surprises. Just honest, upfront pricing.</p>
+            <p className="font-body text-base text-muted-foreground mt-4">No hidden fees. No surprises. Just honest, upfront pricing.</p>
           </FadeIn>
           <FadeIn delay={0.2}>
             <p className="font-display font-bold text-primary mt-8" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>
               Starting from PKR 25,000
             </p>
-            <p className="font-body text-[15px] text-dim mt-4">
+            <p className="font-body text-base text-dim mt-4">
               For a complete 5-page website with mobile design, SEO setup, and 30 days support.
             </p>
           </FadeIn>
           <FadeIn delay={0.3}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[700px] mx-auto mt-12">
-              {pricingFeatures.map((f) => (
+              {PRICING_FEATURES.map((f) => (
                 <div key={f} className="flex items-center gap-3">
                   <Check size={20} className="text-primary shrink-0" />
-                  <span className="font-body font-medium text-[15px] text-muted-foreground">{f}</span>
+                  <span className="font-body font-medium text-base text-muted-foreground">{f}</span>
                 </div>
               ))}
             </div>
@@ -557,7 +478,7 @@ const Index = () => {
             </h2>
           </FadeIn>
           <div className="max-w-[900px] mx-auto">
-            {faqs.map((faq, i) => (
+            {FAQS.map((faq, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <div className="border-b border-foreground/10 py-7">
                   <button
@@ -611,19 +532,19 @@ const Index = () => {
           </FadeIn>
           <FadeIn delay={0.15}>
             <p className="font-body text-lg text-muted-foreground leading-relaxed mt-6 max-w-[680px] mx-auto">
-              Book a free 15-minute call. No sales pitch — just honest advice on what your business needs.
+              Send us a message on WhatsApp. No sales pitch — just honest advice on what your business needs.
             </p>
           </FadeIn>
           <FadeIn delay={0.3}>
-            <Link to="/contact" className="btn-primary-cta !py-5 !px-16 !text-[17px] mt-12 inline-flex">
-              Book Your Free Call <ArrowRight size={20} />
-            </Link>
+            <a href="https://wa.me/923707797918" target="_blank" rel="noopener noreferrer" className="btn-primary-cta !py-5 !px-16 !text-[17px] mt-12 inline-flex">
+              Start My Growth Strategy <ArrowRight size={20} />
+            </a>
           </FadeIn>
           <FadeIn delay={0.4}>
             <p className="font-body text-sm text-dim mt-6">
               Prefer email? Reach us at{" "}
-              <a href="mailto:hello@digitlyst.com" className="text-primary border-b border-transparent hover:border-primary transition-colors">
-                hello@digitlyst.com
+              <a href="mailto:raihassan63991@gmail.com" className="text-primary border-b border-transparent hover:border-primary transition-colors">
+                raihassan63991@gmail.com
               </a>
             </p>
           </FadeIn>

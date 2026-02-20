@@ -1,14 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Zap, DollarSign, Code, Heart } from "lucide-react";
-import FadeIn from "@/components/FadeIn";
-import founderImg from "@/assets/founder.jpg";
-
-const values = [
-  { icon: Zap, title: "Speed Without Shortcuts", desc: "We deliver fast because we're focused, not because we cut corners. Quality and speed aren't mutually exclusive." },
-  { icon: DollarSign, title: "Transparent Pricing", desc: "You'll know exactly what you're paying before we write a single line of code. No scope creep surprises." },
-  { icon: Code, title: "Custom Code, Always", desc: "Templates are for templates. Your business is unique — your website should be too. Clean, maintainable code you own." },
-  { icon: Heart, title: "Client Success = Our Success", desc: "We measure our work by your results: more bookings, more leads, more sales. Your growth is our portfolio." },
-];
+import FadeIn from "@/components/common/FadeIn";
+import founderImg from "@/assets/founder.png";
+import { VALUES } from "@/constants";
 
 const techStack = [
   "React", "Next.js", "TailwindCSS", "Node.js", "Python", "TypeScript", "Vercel", "Netlify", "GSAP", "PostgreSQL",
@@ -68,8 +62,8 @@ const About = () => {
             </h2>
           </FadeIn>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[1000px] mx-auto">
-            {values.map((v, i) => (
-              <FadeIn key={v.title} delay={i * 0.15}>
+            {VALUES.map((v, i) => (
+              <FadeIn key={v.title} delay={i * 0.1}>
                 <div className="glass-card-alt p-8 h-full hover:-translate-y-1 hover:border-primary/40 transition-all duration-400">
                   <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center mb-5">
                     <v.icon size={28} className="text-primary" />
@@ -142,9 +136,9 @@ const About = () => {
           <h2 className="font-display font-bold text-foreground" style={{ fontSize: "clamp(36px, 6vw, 64px)" }}>
             Let's Work Together
           </h2>
-          <Link to="/contact" className="btn-primary-cta mt-10 inline-flex">
-            Book a Free Call <ArrowRight size={18} />
-          </Link>
+          <a href="https://wa.me/923707797918" target="_blank" rel="noopener noreferrer" className="btn-primary-cta mt-10 inline-flex">
+            Get My Free Strategy Audit <ArrowRight size={18} />
+          </a>
         </FadeIn>
       </section>
     </div>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Linkedin, Instagram, Twitter, Github, Mail, MessageCircle, MapPin } from "lucide-react";
+import Logo from "@/components/ui/Logo";
 
 const Footer = () => {
   return (
@@ -8,7 +9,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand */}
           <div>
-            <Link to="/" className="font-display font-bold text-2xl text-foreground">DIGITLYST</Link>
+            <Link to="/" className="w-40 inline-block hover:opacity-80 transition-opacity">
+              <Logo />
+            </Link>
             <p className="font-body text-[15px] text-muted-foreground leading-7 mt-5">
               Fast, AI-powered web development for growth-focused businesses.
             </p>
@@ -41,7 +44,7 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-foreground text-sm uppercase tracking-wider mb-6">Services</h4>
             <div className="flex flex-col gap-3">
-              {["Website Development", "AI Integration", "E-Commerce", "SEO Optimization", "Maintenance & Support"].map((s) => (
+              {["Website Development", "SEO Optimization", "IG & FB Management", "Custom Coded Websites", "Maintenance & Support"].map((s) => (
                 <span key={s} className="font-body text-[15px] text-foreground/80 leading-relaxed">{s}</span>
               ))}
             </div>
@@ -51,19 +54,19 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-foreground text-sm uppercase tracking-wider mb-6">Get in Touch</h4>
             <div className="flex flex-col gap-4">
-              <a href="mailto:hello@digitlyst.com" className="flex items-center gap-3 text-foreground/80 hover:text-primary transition-colors text-[15px]">
-                <Mail size={16} className="text-primary" /> hello@digitlyst.com
+              <a href="mailto:raihassan63991@gmail.com" className="flex items-center gap-3 text-foreground/80 hover:text-primary transition-colors text-[15px]">
+                <Mail size={16} className="text-primary" /> raihassan63991@gmail.com
               </a>
-              <a href="https://wa.me/923001234567" className="flex items-center gap-3 text-foreground/80 hover:text-primary transition-colors text-[15px]">
-                <MessageCircle size={16} className="text-primary" /> +92 300 1234567
+              <a href="https://wa.me/923707797918" className="flex items-center gap-3 text-foreground/80 hover:text-primary transition-colors text-[15px]">
+                <MessageCircle size={16} className="text-primary" /> 03707797918
               </a>
               <span className="flex items-center gap-3 text-foreground/80 text-[15px]">
                 <MapPin size={16} className="text-primary" /> Lahore, Pakistan
               </span>
             </div>
-            <Link to="/contact" className="btn-primary-cta !py-3 !px-8 !text-[13px] mt-6 inline-flex">
-              Book a Call <ArrowRight size={14} />
-            </Link>
+            <a href="https://wa.me/923707797918" target="_blank" rel="noopener noreferrer" className="btn-primary-cta mt-10 inline-flex">
+              Get My Free Audit <ArrowRight size={18} />
+            </a>
           </div>
         </div>
 

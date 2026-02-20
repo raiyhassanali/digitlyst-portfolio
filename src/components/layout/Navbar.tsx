@@ -2,13 +2,8 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const navLinks = [
-  { label: "Work", path: "/work" },
-  { label: "Services", path: "/services" },
-  { label: "About", path: "/about" },
-  { label: "Contact", path: "/contact" },
-];
+import Logo from "@/components/ui/Logo";
+import { NAV_LINKS } from "@/constants";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -28,28 +23,26 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-[10000] transition-all duration-500 ${
-          scrolled
-            ? "bg-[hsla(216,50%,7%,0.95)] backdrop-blur-[20px] border-b border-foreground/10 shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
-            : "bg-transparent border-b border-transparent"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-[10000] transition-all duration-500 ${scrolled
+          ? "bg-[hsla(216,50%,7%,0.95)] backdrop-blur-[20px] border-b border-foreground/10 shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
+          : "bg-transparent border-b border-transparent"
+          }`}
       >
         <div className="max-w-[1600px] mx-auto flex items-center justify-between h-20 md:h-20 px-6 md:px-20">
-          <Link to="/" className="font-display font-bold text-2xl text-foreground hover:opacity-80 transition-opacity tracking-tight">
-            DIGITLYST
+          <Link to="/" className="w-48 hover:opacity-80 transition-opacity">
+            <Logo />
           </Link>
 
           {/* Desktop links */}
           <div className="hidden md:flex items-center gap-10">
-            {navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`font-body font-medium text-sm tracking-wider transition-colors duration-300 ${
-                  location.pathname === link.path
-                    ? "text-primary border-b-2 border-primary pb-1"
-                    : "text-foreground/80 hover:text-primary"
-                }`}
+                className={`font-body font-medium text-sm tracking-wider transition-colors duration-300 ${location.pathname === link.path
+                  ? "text-primary border-b-2 border-primary pb-1"
+                  : "text-foreground/80 hover:text-primary"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -57,12 +50,14 @@ const Navbar = () => {
           </div>
 
           <div className="hidden md:block">
-            <Link
-              to="/contact"
+            <a
+              href="https://wa.me/923707797918"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary-cta !py-3 !px-7 !text-sm"
             >
-              Book a Call <ArrowRight size={16} />
-            </Link>
+              Get Free Audit <ArrowRight size={16} />
+            </a>
           </div>
 
           {/* Mobile hamburger */}
@@ -85,7 +80,7 @@ const Navbar = () => {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[9999] bg-[hsla(216,50%,7%,0.98)] flex flex-col items-center justify-center gap-8"
           >
-            {navLinks.map((link, i) => (
+            {NAV_LINKS.map((link, i) => (
               <motion.div
                 key={link.path}
                 initial={{ opacity: 0, y: 20 }}
@@ -94,9 +89,8 @@ const Navbar = () => {
               >
                 <Link
                   to={link.path}
-                  className={`font-display font-semibold text-4xl md:text-5xl transition-colors ${
-                    location.pathname === link.path ? "text-primary" : "text-foreground hover:text-primary"
-                  }`}
+                  className={`font-display font-semibold text-4xl md:text-5xl transition-colors ${location.pathname === link.path ? "text-primary" : "text-foreground hover:text-primary"
+                    }`}
                 >
                   {link.label}
                 </Link>
@@ -107,9 +101,9 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              <Link to="/contact" className="btn-primary-cta mt-4">
-                Book a Call <ArrowRight size={20} />
-              </Link>
+              <a href="https://wa.me/923707797918" target="_blank" rel="noopener noreferrer" className="btn-primary-cta mt-4">
+                Get Free Audit <ArrowRight size={20} />
+              </a>
             </motion.div>
           </motion.div>
         )}

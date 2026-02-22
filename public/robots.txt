@@ -12,5 +12,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: */amp/
+Disallow: */amp$
 
 Sitemap: https://digitlyst-portfolio.vercel.app/sitemap.xml
